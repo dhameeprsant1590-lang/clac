@@ -80,11 +80,23 @@ function clearAll() {
 }
 
 function deleteLast() {
-    if (shouldResetScreen || currentValue === "Error") {
+    if (currentValue === "Error") {
         clearAll();
         return;
     }
+
+    // If an operator was just selected, DEL should undo that selection while
+    // keeping the first number, instead of clearing the whole calculation.
+    if (shouldResetScreen && operator !== null) {
+        operator = null;
+        previousValue = "";
+        shouldResetScreen = false;
+        return;
+    }
+
+    shouldResetScreen = false;
     currentValue = currentValue.length > 1 ? currentValue.slice(0, -1) : "0";
+    if (currentValue === "-" || currentValue === "") currentValue = "0";
 }
 
 buttons.forEach((btn) => {
